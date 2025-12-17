@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Випадковий жарт</title>
+    <!-- Підключаємо jQuery з CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+  <body>
+    <h1>Жарт дня</h1>
+    <p id="joke">Натисніть кнопку, щоб побачити жарт!</p>
+    <button id="loadJoke">Показати жарт</button>
+
+    <script>
+      $(document).ready(function () {
+        // Коли користувач натискає кнопку
+        $("#loadJoke").click(function () {
+          // Завантажуємо файл jokes.txt
+          $.get("jokes.txt", function (data) {
+            // Розділяємо текст на рядки (кожен рядок = один жарт)
+            let jokes = data.split("\n");
+
+            // Вибираємо випадковий індекс
+            let randomIndex = Math.floor(Math.random() * jokes.length);
+
+            // Виводимо випадковий жарт у <p id="joke">
+            $("#joke").text(jokes[randomIndex]);
+          }).fail(function () {
+            // Якщо файл не завантажився
+            $("#joke").text("Не вдалося завантажити жарт.");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
